@@ -1,9 +1,13 @@
+<?php
+$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ToDo List — Architecture MVC PHP</title>
+    <base href="<?= htmlspecialchars($basePath) ?>">
     <link rel="stylesheet" href="public/css/style.css">
 </head>
 <body>
