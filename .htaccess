@@ -1,0 +1,13 @@
+# Désactive la négociation automatique de contenu d'Apache
+Options -MultiViews
+
+RewriteEngine On
+
+# Ne pas réécrire les fichiers ou dossiers réels (CSS, JS, images...)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Routes propres vers le Front Controller index.php
+RewriteRule ^task/edit/([0-9]+)/?$ index.php?action=edit&id=$1 [L,QSA]
+RewriteRule ^task/([a-z]+)/?$ index.php?action=$1 [L,QSA]
+RewriteRule ^$ index.php?action=index [L,QSA]
